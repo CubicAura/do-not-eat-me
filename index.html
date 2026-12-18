@@ -19,6 +19,7 @@
     <script src="./media/media-1.js"></script>
     <script src="./media/media-2.js"></script>
     <script src="./media/media-3.js"></script>
+    <script src="./media/media-4.js"></script>
     <script>
       (function () {
         var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
@@ -28,19 +29,28 @@
           enumerable: desc.enumerable,
           get: desc.get,
           set: function (v) {
-            if (typeof v === "string" && window.__GAME_MEDIA__ && window.__GAME_MEDIA__[v]) {
-              return desc.set.call(this, window.__GAME_MEDIA__[v]);
-            }
-            if (typeof v === "string" && (v === "/face.jpg" || v.indexOf("/mouth/") === 0)) {
-              return desc.set.call(this, new URL(v.slice(1), document.baseURI).href);
+            var map = window.__GAME_MEDIA__ || {};
+            if (typeof v === "string") {
+              if (map[v]) return desc.set.call(this, map[v]);
+              var key = null;
+              try {
+                var p = new URL(v, document.baseURI).pathname;
+                if (/^\/(face\.jpg|mouth\/m\d{2}\.jpg|smile\/s\d{2}\.jpg)$/.test(p)) key = p;
+                else {
+                  var m = p.match(/(\/(?:face\.jpg|mouth\/m\d{2}\.jpg|smile\/s\d{2}\.jpg))$/);
+                  if (m) key = m[1];
+                }
+              } catch (e) {}
+              if (key && map[key]) return desc.set.call(this, map[key]);
+              if (key) return desc.set.call(this, new URL(key.slice(1), document.baseURI).href);
             }
             return desc.set.call(this, v);
           },
         });
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-D_NaD89v.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Ds11O9CK.css">
+    <script type="module" crossorigin src="./assets/index-BwqZgZSp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdLeGBeJ.css">
   </head>
   <body>
     <div id="root"></div>
