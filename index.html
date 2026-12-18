@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>别饿着我</title>
+    <meta name="description" content="喂饱这张脸。合成五种食物，守住饱食度，别让它把屏幕吞掉。" />
+    <meta name="theme-color" content="#1a090c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap"
+    />
+    <script>
+      window.__GAME_MEDIA__ = window.__GAME_MEDIA__ || {};
+    </script>
+    <script src="./media/media-1.js"></script>
+    <script src="./media/media-2.js"></script>
+    <script src="./media/media-3.js"></script>
+    <script>
+      (function () {
+        var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+        if (!desc || !desc.set) return;
+        Object.defineProperty(HTMLImageElement.prototype, "src", {
+          configurable: true,
+          enumerable: desc.enumerable,
+          get: desc.get,
+          set: function (v) {
+            if (typeof v === "string" && window.__GAME_MEDIA__ && window.__GAME_MEDIA__[v]) {
+              return desc.set.call(this, window.__GAME_MEDIA__[v]);
+            }
+            if (typeof v === "string" && (v === "/face.jpg" || v.indexOf("/mouth/") === 0)) {
+              return desc.set.call(this, new URL(v.slice(1), document.baseURI).href);
+            }
+            return desc.set.call(this, v);
+          },
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-D_NaD89v.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ds11O9CK.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
