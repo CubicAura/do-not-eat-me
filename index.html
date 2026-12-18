@@ -14,6 +14,35 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap"
     />
     <script>
+      // Set lang/title before first paint: saved manual choice, else browser language (zh* Chinese, ja* Japanese, es* Spanish, ko* Korean, otherwise English).
+      (function () {
+        var lang = null;
+        try {
+          var saved = localStorage.getItem("bie-e-zhe-wo-lang");
+          if (saved === "zh" || saved === "en" || saved === "ja" || saved === "es" || saved === "ko") lang = saved;
+        } catch (e) {}
+        if (!lang) {
+          var nav = "";
+          try { nav = navigator.language || (navigator.languages && navigator.languages[0]) || ""; } catch (e) {}
+          nav = String(nav).toLowerCase();
+          lang = nav.indexOf("zh") === 0 ? "zh" : nav.indexOf("ja") === 0 ? "ja" : nav.indexOf("es") === 0 ? "es" : nav.indexOf("ko") === 0 ? "ko" : "en";
+        }
+        var htmlLang = { zh: "zh-CN", en: "en", ja: "ja", es: "es", ko: "ko" };
+        var titles = { zh: "别饿着我", en: "Don't Starve Me", ja: "お腹をすかせないで", es: "No me dejes con hambre", ko: "나를 굶기지 마" };
+        var descs = {
+          zh: "喂饱这张脸。合成五种食物，守住饱食度，别让它把屏幕吞掉。",
+          en: "Feed this face. Merge five foods, keep its satiety up, and don't let it swallow the screen.",
+          ja: "この顔を満腹にしよう。5種類の食べ物を合成し、満腹度を守って、画面を飲み込まれないように。",
+          es: "Alimenta esta cara. Combina cinco comidas, mantén su saciedad y no dejes que se trague la pantalla.",
+          ko: "이 얼굴을 배불리 먹이세요. 다섯 가지 음식을 합성하고, 포만도를 지키며, 화면을 삼키지 못하게 하세요."
+        };
+        document.documentElement.lang = htmlLang[lang];
+        document.title = titles[lang];
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.setAttribute("content", descs[lang]);
+      })();
+    </script>
+    <script>
       window.__GAME_MEDIA__ = window.__GAME_MEDIA__ || {};
     </script>
     <script src="./media/media-1.js"></script>
@@ -49,8 +78,8 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-BtISElDF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1_WuU-C6.css">
+    <script type="module" crossorigin src="./assets/index-BhzxSodG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdgJ3UGU.css">
   </head>
   <body>
     <div id="root"></div>
